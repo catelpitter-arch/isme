@@ -1,0 +1,390 @@
+/* IV. លក្ខណៈបច្ចេកទេសសម្រាប់ CSS - Variables  */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-light: #64748b;
+    --font-khmer: 'Kantumruuy Pro', sans-serif;
+    --font-eng: 'Poppins', sans-serif;
+    --border-radius: 12px;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* សម្រាប់លក្ខខណ្ឌបន្ថែម៖ Dark Mode  */
+body.dark-mode {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --text-light: #94a3b8;
+    --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+body { font-family: var(--font-eng), var(--font-khmer); background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: var(--transition); }
+li { list-style: none; }
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+/* 1. Header / Navigation Bar (Flexbox) [cite: 41] */
+header { background-color: var(--card-bg); position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; box-shadow: var(--box-shadow); transition: var(--transition); }
+nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem; }
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+.nav-container { display: flex; align-items: center; gap: 2rem; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+.nav-links a:hover { color: var(--primary-color); }
+.theme-toggle { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-color); transition: var(--transition); }
+.theme-toggle:hover { color: var(--primary-color); transform: scale(1.1); }
+
+/* Section Titles & Spacing */
+section { padding: 8rem 2rem 4rem; max-width: 1200px; margin: 0 auto; min-height: 85vh; }
+.section-title { text-align: center; font-size: 2.2rem; margin-bottom: 3rem; position: relative; padding-bottom: 1rem; }
+.section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background-color: var(--primary-color); border-radius: 2px; }
+
+/* 2. Hero Section [cite: 10] */
+#home { padding-top: 12rem; display: flex; align-items: center; justify-content: space-between; gap: 4rem; }
+.hero-content { flex: 1; }
+.hero-content h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+.hero-content h1 span { color: var(--primary-color); }
+.hero-content h3 { font-size: 1.5rem; color: var(--text-light); margin-bottom: 1rem; }
+.hero-content p { margin-bottom: 2rem; color: var(--text-light); font-size: 1.1rem; }
+.hero-buttons { display: flex; gap: 1rem; }
+.btn { padding: 0.75rem 1.5rem; border-radius: var(--border-radius); font-weight: 600; cursor: pointer; transition: var(--transition); border: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: var(--box-shadow); }
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { background-color: var(--secondary-color); transform: translateY(-3px); } /* [cite: 44] */
+.btn-secondary { background-color: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+.btn-secondary:hover { background-color: var(--primary-color); color: white; transform: translateY(-3px); } /* [cite: 44] */
+.hero-image { flex: 1; display: flex; justify-content: center; }
+.avatar { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 5px solid var(--primary-color); box-shadow: var(--box-shadow); transition: var(--transition); }
+.avatar:hover { transform: scale(1.03) rotate(2deg); }
+
+/* 3. About Me Section (Flexbox) [cite: 20, 41] */
+#about .about-container { display: flex; align-items: center; justify-content: center; gap: 4rem; }
+.about-text { flex: 1.2;text-align: left; }
+.about-img { flex: 1; max-width: 320px;width: 100%;height: auto; border-radius: var(--border-radius); box-shadow: var(--box-shadow); transition: var(--transition); }
+.about-img:hover { transform: translateY(-5px); }​
+.about-text-img{max-width: 260;width: 100%;height: auto;margin: 1rem 0;display: block;}
+/* --- ការកំណត់ទំព័រ About ឱ្យនៅចំកណ្តាលស្អាត --- */
+.about-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: 2rem;
+    width: 100%;
+}
+
+/* កំណត់ទំហំរូបថត Sokphark ឱ្យល្មមសមរម្យ */
+.about-image-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.about-img {
+    max-width: 350px;
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+/* រៀបចំស្ទីលប៊ូតុង YouTube */
+.yt-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #ff0000; /* ពណ៌ក្រហម YouTube */
+    color: #ffffff !important; /* អក្សរពណ៌ស */
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+/* នៅពេលយកឡាស៊ែរទៅដាក់លើប៊ូតុង */
+.yt-btn:hover {
+    background-color: #cc0000; /* ក្រហមក្រម៉ៅបន្តិច */
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+}
+
+.yt-btn i {
+    margin-right: 8px; /* គម្លាតរវាង Icon និងអក្សរ */
+}
+/* ផ្នែកអត្ថបទខាងស្តាំ */
+.about-text {
+    flex: 1.2;
+}
+
+.about-text h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color, #0066cc);
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* ឡូហ្គោសាកលវិទ្យាល័យនៅខាងក្រោមអត្ថបទ */
+.university-logo img {
+    max-width: 200px;
+    height: auto;
+    display: block;
+}
+
+/* --- ការរៀបចំទម្រង់លើទូរសព្ទដៃ (Responsive) --- */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column; /* ធ្លាក់រូបថតទៅលើ អត្ថបទមកក្រោម */
+        text-align: center;
+        gap: 2rem;
+    }
+    
+    .about-img {
+        max-width: 280px; /* បង្រួមរូបថតឱ្យតូចបន្តិចនៅលើទូរសព្ទ */
+    }
+
+    .university-logo img {
+        margin: 0 auto; /* ឱ្យឡូហ្គោសាកលវិទ្យាល័យរត់មកចំកណ្តាលដែរ */
+    }
+}
+
+/* 4. Skills Section [cite: 18] */
+.skills-container { max-width: 800px; margin: 0 auto; background-color: var(--card-bg); padding: 2.5rem; border-radius: var(--border-radius); box-shadow: var(--box-shadow); transition: var(--transition); }
+.skill-bar { margin-bottom: 1.5rem; }
+.skill-info { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 600; }
+.skill-info span { display: flex; align-items: center; gap: 0.5rem; }
+.progress-bar { background-color: #e2e8f0; height: 12px; border-radius: 6px; overflow: hidden; }
+body.dark-mode .progress-bar { background-color: #334155; }
+.progress { background-color: var(--primary-color); height: 100%; border-radius: 6px; width: 0; transition: width 1.5s ease-in-out; } /* Animation Progress Bar */
+
+/* 5. Projects Section (CSS Grid) [cite: 26, 42] */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+.project-card { background-color: var(--card-bg); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--box-shadow); transition: var(--transition); display: flex; flex-direction: column; }
+.project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15); } /* [cite: 44] */
+.project-img { width: 100%; height: 220px; object-fit: cover; }
+.project-info { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.project-info h3 { margin-bottom: 0.5rem; font-size: 1.3rem; }
+.project-info p { color: var(--text-light); margin-bottom: 1.5rem; font-size: 0.95rem; }
+.project-link { color: var(--primary-color); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* 6. Contact Section [cite: 27] */
+/* --- កូដថ្មីសម្រាប់ប្រអប់ Form (Contact Section) --- */
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    
+    /* គន្លឹះសំខាន់៖ ថែម ២ បន្ទាត់នេះដើម្បីឱ្យវា Responsive លើទូរសព្ទ */
+    width: 90%;          /* ឱ្យវា縮 (បង្រួម) សល់ទំហំ ៩០% នៃអេក្រង់ទូរសព្ទ */
+    box-sizing: border-box; /* ការពារកុំឱ្យ Padding ធ្លាយចេញក្រៅ */
+}
+
+/* 7. Footer [cite: 30] */
+footer { background-color: var(--card-bg); padding: 3rem 2rem; text-align: center; border-top: 1px solid #e2e8f0; transition: var(--transition); }
+body.dark-mode footer { border-top-color: #334155; }
+.social-icons { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; font-size: 1.7rem; }
+.social-icons a { color: var(--text-light); transition: var(--transition); }
+.social-icons a:hover { color: var(--primary-color); transform: translateY(-5px); }
+footer p { color: var(--text-light); font-size: 0.95rem; }
+
+/* ======================================================== */
+/* លក្ខខណ្ឌបន្ថែម៖ SCROLL ANIMATION (FADE-IN EFFECT)  */
+/* ======================================================== */
+.scroll-anim {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.scroll-anim.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* V. Responsive (Mobile Layout @768px)  */
+@media (max-width: 768px) {
+    #home { flex-direction: column-reverse; text-align: center; padding-top: 8rem; gap: 2rem; }
+    #about .about-container { flex-direction: column; text-align: center; gap: 2rem; }
+    .hero-buttons { justify-content: center; }
+    .nav-links { display: none; } /* លាក់ម៉ឺនុយធម្មតានៅលើទូរស័ព្ទដៃ */
+    .avatar { width: 240px; height: 240px; }
+    .about-img { max-width: 100%; }
+}
+/* --- កូដ Responsive Menu សម្រាប់ទូរសព្ទ --- */
+@media (max-width: 768px) {
+    /* បង្ហាញប៊ូតុង ☰ លើទូរសព្ទ */
+    .menu-toggle {
+        display: block;
+        font-size: 1.5rem;
+        background: none;
+        border: none;
+        color: var(--text-color);
+        cursor: pointer;
+    }
+
+    /* លាក់ម៉ឺនុយជួរដេកធម្មតា ហើយរៀបវាជាជួរឈរទម្លាក់ចុះ */
+    .nav-links {
+        display: none; /* លាក់សិន មិនទាន់ឱ្យបង្ហាញទេ */
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--card-bg);
+        flex-direction: column;
+        padding: 1rem 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+    }
+
+    .nav-links li {
+        margin: 1rem 0;
+        text-align: center;
+    }
+
+    /* នៅពេលចុចបើក (មាន Class active) វានឹងបង្ហាញម៉ឺនុយចេញមក */
+    .nav-links.active {
+        display: flex;
+    }
+}
+
+/* សម្រាប់អេក្រង់កុំព្យូទ័រធំៗ គឺត្រូវលាក់ប៊ូតុង ☰ នេះវិញ */
+@media (min-width: 768px) {
+    .menu-toggle {
+        display: none;
+    }
+    .nav-links.active {
+        display: flex !important; /* បង្ហាញជាជួរដេកធម្មតា */
+    }
+}
+
+/* ==========================================
+   6. Contact Page Style & Animations
+   ========================================== */
+
+/* បង្កើត Keyframes សម្រាប់ធ្វើ Animation អណ្តែតឡើង */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* រៀបចំប្រអប់កណ្តាលឱ្យមានស្រមោល និងមាន Animation */
+.contact-container {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 35px;
+    background: var(--card-bg, #ffffff);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* ដាក់បញ្ចូល Animation ពេល Page Load */
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* រៀបចំក្រុមប្រអប់បញ្ចូលនីមួយៗ */
+.form-group {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* រៀបចំអក្សរ Label ខាងលើ Input */
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color, #333333);
+    font-family: 'Kantumruuy Pro', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-group label i {
+    color: var(--primary-color, #007bff);
+    font-size: 15px;
+}
+
+/* រៀបចំប្រអប់ Input និង Textarea ឱ្យស្អាតទូលាយ */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-color, #333333);
+    font-family: 'Kantumruuy Pro', 'Poppins', sans-serif;
+    font-size: 14.5px;
+    outline: none;
+    box-sizing: border-box; /* ការពារកុំឱ្យ Input រុញហៀរចេញក្រៅ */
+    transition: all 0.3s ease;
+}
+
+/* ពេលអ្នកប្រើចុចចំប្រអប់វាយអក្សរ (Focus Effect) */
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color, #007bff);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.15);
+    background: var(--bg-color);
+}
+
+/* រៀបចំប៊ូតុងផ្ញើសារ */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: var(--primary-color, #007bff);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* Animation ពេលយកឡាស៊ែរដាក់លើប៊ូតុង */
+.submit-btn:hover {
+    background-color: var(--secondary-color, #0056b3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* បន្ថែម Animation តិចៗទៅលើប៊ូតុងចុច Social Icons នៅ Footer */
+.social-icons a {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.social-icons a:hover {
+    transform: translateY(-5px);
+}
